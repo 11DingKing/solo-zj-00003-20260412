@@ -110,6 +110,8 @@ TEMPLATES = [{
 }]
 
 MIDDLEWARE = (
+    'example.api.middleware.RateLimitMiddleware',
+    'example.api.middleware.RequestLogMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -118,6 +120,11 @@ MIDDLEWARE = (
     # Uncomment the next line for simple clickjacking protection:
     # 'django.middleware.clickjacking.XFrameOptionsMiddleware',
 )
+
+RATE_LIMIT_WHITELIST = [
+    '127.0.0.1',
+    'localhost',
+]
 
 ROOT_URLCONF = 'example.urls'
 
